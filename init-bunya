@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+# ----- must be sourced guard -----
+if (return 0 2>/dev/null); then
+  :  # OK — we are sourced
+else
+  echo "ERROR: Must be sourced, not executed."
+  echo "Usage: source $0"
+  exit 1
+fi
+
+module load rocm
+module load cmake
+module load ninja
+
+export PROJECT_ROOT="$SCRATCH/git/rocPRIM"
+export CCACHE_DIR="$PROJECT_ROOT/.ccache"
+export CCACHE_BASEDIR="$PROJECT_ROOT"
+export CCACHE_COMPILERCHECK=content
+export CCACHE_MAXSIZE=20G
+export CCACHE_SLOPPINESS="time_macros"
+mkdir -p "$CCACHE_DIR"
+
+bun-ccmake() {
+  echo "env is ready"
+}
+
+export -f bun-ccmake

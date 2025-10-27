@@ -4,6 +4,9 @@ build*/
 ### clangd. ### 
 /.cache
 
+### ccache ###
+/.ccache
+
 # Created by https://www.gitignore.io/api/c++,cmake
 
 ### C++ ###

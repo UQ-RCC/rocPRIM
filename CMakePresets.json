@@ -1,0 +1,54 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "hipcc-ninja-base",
+      "displayName": "HIPCC + Ninja (base)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/hipcc-ninja/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/toolchains/hipcc.cmake",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "hipcc-ninja-rel",
+      "inherits": "hipcc-ninja-base",
+      "displayName": "HIPCC + Ninja (Release)"
+    },
+    {
+      "name": "hipcc-ninja-dbg",
+      "inherits": "hipcc-ninja-base",
+      "displayName": "HIPCC + Ninja (Debug)",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
+  ],
+
+  "buildPresets": [
+    {
+      "name": "hipcc-ninja-rel",
+      "configurePreset": "hipcc-ninja-rel"
+    },
+    {
+      "name": "hipcc-ninja-dbg",
+      "configurePreset": "hipcc-ninja-dbg"
+    }
+  ],
+
+  "testPresets": [
+    {
+      "name": "ctest-rel",
+      "configurePreset": "hipcc-ninja-rel",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "ctest-dbg",
+      "configurePreset": "hipcc-ninja-dbg",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
+
